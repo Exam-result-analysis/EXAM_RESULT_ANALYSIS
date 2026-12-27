@@ -93,7 +93,7 @@ async function openResetPassword(req, res, next) {
   try {
     const { token } = req.params;
     await authService.verifyResetToken(token);
-    const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:3000';
+    const frontendUrl = process.env.FRONTEND_URL || '';
     return res.redirect(`${frontendUrl}/reset-password?token=${encodeURIComponent(token)}`);
   } catch (err) {
     next(err);

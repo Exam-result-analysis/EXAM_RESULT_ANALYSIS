@@ -20,6 +20,9 @@ const ingestRoutes = require('./routes/ingest.routes');
 
 const app = express();
 
+// Trust the single reverse proxy hop (e.g. Render) so req.ip and rate limiting work properly
+app.set('trust proxy', 1);
+
 app.use(helmet({
   contentSecurityPolicy: false,
 }));

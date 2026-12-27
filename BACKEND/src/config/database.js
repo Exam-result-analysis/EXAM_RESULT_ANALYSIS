@@ -82,16 +82,18 @@ try {
   // Ignore if error
 }
 
-// Ensure default administrator account exists with default password (admin123)
+// Ensure default administrator account exists (override via ADMIN_EMAIL / ADMIN_PASSWORD)
 try {
   const bcrypt = require('bcryptjs');
-  const adminCheck = query("SELECT id, password_hash, role FROM users WHERE email = 'admin@example.com'");
-  const defaultAdminHash = bcrypt.hashSync('admin123', 10);
+  const adminEmail = process.env.ADMIN_EMAIL || 'admin@example.com';
+  const adminPassword = process.env.ADMIN_PASSWORD || 'admin123';
+  const adminCheck = query("SELECT id, password_hash, role FROM users WHERE email = ?", [adminEmail]);
+  const defaultAdminHash = bcrypt.hashSync(adminPassword, 10);
   if (!adminCheck.rows[0]) {
-    query("INSERT INTO users (email, password_hash, role) VALUES ('admin@example.com', ?, 'admin')", [defaultAdminHash]);
-    console.log('[Database] Default admin user initialized (admin@example.com / admin123)');
+    query("INSERT INTO users (email, password_hash, role) VALUES (?, ?, 'admin')", [adminEmail, defaultAdminHash]);
+    console.log(`[Database] Default admin user initialized (${adminEmail})`);
   } else if (adminCheck.rows[0].role !== 'admin') {
-    query("UPDATE users SET role = 'admin' WHERE email = 'admin@example.com'");
+    query("UPDATE users SET role = 'admin' WHERE email = ?", [adminEmail]);
   }
 } catch (e) {
   // Ignore if users table not yet ready or error
