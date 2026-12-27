@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: exam-result-analysis
+    runtime: docker
+    plan: free
+    dockerfilePath: ./BACKEND/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 5000
+      - key: DB_PATH
+        value: /app/data/exam_result_analysis.db
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: CORS_ORIGIN
+        value: "*"
+

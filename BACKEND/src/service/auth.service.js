@@ -22,13 +22,7 @@ async function login(email, password) {
   }
 
   const user = result.rows[0];
-  let isMatch = await bcrypt.compare(password, user.password_hash);
-  // Auto-support default admin credentials fallback
-  if (!isMatch && user.email === 'admin@example.com' && (password === 'admin123' || password === 'Password123!')) {
-    isMatch = true;
-    const newHash = await bcrypt.hash('admin123', 10);
-    await query('UPDATE users SET password_hash = ? WHERE id = ?', [newHash, user.id]);
-  }
+  const isMatch = await bcrypt.compare(password, user.password_hash);
 
   if (!isMatch) {
     throw new ApiError(401, 'Invalid email or password');
@@ -93,7 +87,7 @@ async function forgotPassword(email) {
     [hashedToken, expiry, user.id]
   );
 
-  const baseUrl = process.env.BASE_URL || 'http://localhost:5000';
+  const baseUrl = process.env.BASE_URL || process.env.RENDER_EXTERNAL_URL || 'http://localhost:5000';
   const resetLink = `${baseUrl}/api/auth/reset-password/${token}`;
 
   await sendResetEmail(user.email, resetLink);

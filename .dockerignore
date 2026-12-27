@@ -1,0 +1,39 @@
+# Version control
+.git
+.gitignore
+
+# Dependencies
+node_modules
+**/node_modules
+
+# Build outputs
+FRONTEND/dist
+**/dist
+**/build
+**/coverage
+
+# Environment & secrets
+.env
+**/.env
+.env.*
+**/.env.*
+!**/.env.example
+
+# Local SQLite database files
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+**/*.db
+**/*.db-journal
+**/*.db-wal
+**/*.db-shm
+
+# Logs & OS files
+*.log
+**/*.log
+.DS_Store
+Thumbs.db
+.vscode
+.idea
+
